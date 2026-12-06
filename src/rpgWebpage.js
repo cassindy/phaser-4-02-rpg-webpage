@@ -1,13 +1,15 @@
 export {};
-const response = await fetch('data/navList.json');
+const response = await fetch('src/data/navList.json');
 const navList = await response.json();
 
 let nav = document.querySelector('.nav');
-let webpageContainer = document.querySelector('.webpageContainer');
+// let webpageContainer = document.querySelector('.webpageContainer');
 
 if (nav) {
-  let childText = 'This is the navigation bar';
-  nav.appendChild(document.createTextNode(childText));
-  nav.appendChild(document.createTextNode(childText));
-  nav.appendChild(document.createTextNode(childText));
+  for (let i = 0; i < navList.items.length; i++) {
+    const button = document.createElement('button');
+    nav.appendChild(button);
+    button.textContent = navList.items[i].text;
+    button.classList.add('navItem');
+  }
 }
