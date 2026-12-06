@@ -11,5 +11,10 @@ if (nav) {
     nav.appendChild(button);
     button.textContent = navList.items[i].text;
     button.classList.add('navItem');
+    button.dataset.page = navList.items[i].text;
+    button.addEventListener('click', () => {
+      // webpageContainer.textContent = `You clicked on ${button.dataset.page}`;
+      console.log(`You clicked on ${button.dataset.page}`);
+    });
   }
 }
